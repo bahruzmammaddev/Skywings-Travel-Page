@@ -363,27 +363,14 @@ header::before {
   margin-bottom: 1rem;
   color: var(--text-light);
 }
-.teqdimat-duymesi {
-  padding: .35rem;
-  border-radius: .85rem;
-  background: rgba(255, 255, 255, .38);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
 .teqdimat-mezmunu .duyme {
   width: 100%;
   margin-top: 2rem;
   padding: 1.5rem;
   font-weight: 600;
-  color: #ffffff;
-  background: #111111;
-  border: 1px solid #333333;
-  border-radius: .6rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
-}
-.teqdimat-mezmunu .duyme:hover {
-  color: #ffffff;
-  background: #000000;
+  color: var(--text-dark);
+  background: url("../images/header-bg.jpg") center/cover no-repeat;
+  border-radius: 5px;
 }
 .statistika-konteyneri {
   display: grid;
