@@ -18,7 +18,7 @@
     <nav>
       <div class="naviqasiya-basliq">
         <div class="naviqasiya-loqo">
-          <a href="#" class="logo">Skywings</a>
+          <a href="#ana-sehife" class="logo">Skywings</a>
         </div>
         <div class="menu-duymesi" id="menu-duymesi">
           <i class="ri-menu-line"></i>
@@ -30,10 +30,10 @@
         <li><a href="#tur">TUR</a></li>
         <li><a href="#paket">PAKET</a></li>
         <li><a href="#elaqe">ƏLAQƏ</a></li>
-        <li><a href="#">SƏFƏR REZERVASİYASI</a></li>
+        <li><a href="#rezervasiya" data-open-booking>SƏFƏR REZERVASİYASI</a></li>
       </ul>
       <div class="naviqasiya-duymeleri">
-        <button class="duyme">SƏFƏR REZERVASİYASI</button>
+        <button class="duyme" type="button" data-open-booking>SƏFƏR REZERVASİYASI</button>
       </div>
     </nav>
     <header id="ana-sehife">
@@ -42,8 +42,8 @@
           <p>SƏYAHƏT TƏCRÜBƏNİZİ YÜKSƏLDİN</p>
           <h1>Uçuşun Möcüzəsini Kəşf Edin!</h1>
           <div class="basliq-duymeleri">
-            <button class="duyme">İndi Səyahət Sifariş Et</button>
-            <a href="#"
+            <button class="duyme" type="button" data-open-booking>İndi Səyahət Sifariş Et</button>
+            <a href="#tur" aria-label="Səyahət imkanlarına bax"
               ><span><i class="ri-play-circle-fill"></i></span
             ></a>
           </div>
@@ -63,7 +63,7 @@
       </p>
       <div class="destinasiya-sebekesi">
         <div class="destinasiya-karti">
-          <img src="assets/images/destination-1.jpg" alt="Nyu-York" />
+          <img src="assets/images/destination-1.jpg" alt="Nyu-York" loading="lazy" />
           <div class="destinasiya-kart-detallari">
             <div>
               <h4>Ənənə və Gələcək</h4>
@@ -76,7 +76,7 @@
           </div>
         </div>
         <div class="destinasiya-karti">
-          <img src="assets/images/destination-2.jpg" alt="Paris" />
+          <img src="assets/images/destination-2.jpg" alt="Paris" loading="lazy" />
           <div class="destinasiya-kart-detallari">
             <div>
               <h4>İşıqlar Şəhəri</h4>
@@ -89,7 +89,7 @@
           </div>
         </div>
         <div class="destinasiya-karti">
-          <img src="assets/images/destination-3.jpg" alt="Bali" />
+          <img src="assets/images/destination-3.jpg" alt="Bali" loading="lazy" />
           <div class="destinasiya-kart-detallari">
             <div>
               <h4>Tanrılar Adası</h4>
@@ -157,7 +157,7 @@
     </section>
     <section class="bolme-konteyneri teqdimat-konteyneri" id="paket">
       <div class="teqdimat-sekli">
-        <img src="assets/images/showcase.jpg" alt="Səyahət təcrübəsi" />
+        <img src="assets/images/showcase.jpg" alt="Səyahət təcrübəsi" loading="lazy" />
       </div>
       <div class="teqdimat-mezmunu">
         <h4>SKYWINGS İLƏ SƏYAHƏT ARZUNUZU HƏYATA KEÇİRİN</h4>
@@ -173,7 +173,7 @@
           etməyinizə kömək edir.
         </p>
         <div class="teqdimat-duymesi">
-          <button class="duyme">
+          <button class="duyme" type="button" data-open-booking>
             İndi Uçuş Sifariş Et
             <span><i class="ri-arrow-right-line"></i></span>
           </button>
@@ -250,7 +250,7 @@
                 </p>
               </div>
               <div class="musteri-detallari">
-                <img src="assets/images/client-1.jpg" alt="John Adams" />
+                <img src="assets/images/client-1.jpg" alt="John Adams" loading="lazy" />
                 <div>
                   <h4>John Adams</h4>
                   <h5>Səyahət Bloqeri</h5>
@@ -275,7 +275,7 @@
                 </p>
               </div>
               <div class="musteri-detallari">
-                <img src="assets/images/client-2.jpg" alt="Emily Thompson" />
+                <img src="assets/images/client-2.jpg" alt="Emily Thompson" loading="lazy" />
                 <div>
                   <h4>Emily Thompson</h4>
                   <h5>Macəra Həvəskarı</h5>
@@ -300,7 +300,7 @@
                 </p>
               </div>
               <div class="musteri-detallari">
-                <img src="assets/images/client-3.jpg" alt="Sarah Lee" />
+                <img src="assets/images/client-3.jpg" alt="Sarah Lee" loading="lazy" />
                 <div>
                   <h4>Sarah Lee</h4>
                   <h5>Mədəniyyət Tarixçisi</h5>
@@ -325,7 +325,7 @@
                 </p>
               </div>
               <div class="musteri-detallari">
-                <img src="assets/images/client-4.jpg" alt="David Patel" />
+                <img src="assets/images/client-4.jpg" alt="David Patel" loading="lazy" />
                 <div>
                   <h4>David Patel</h4>
                   <h5>Biznes Rəhbəri</h5>
@@ -340,7 +340,7 @@
       <div class="bolme-konteyneri altbilgi-konteyneri">
         <div class="altbilgi-sutunu">
           <div class="altbilgi-loqo">
-            <a href="#" class="logo">Skywings</a>
+            <a href="#ana-sehife" class="logo">Skywings</a>
           </div>
           <p>
             Dünyanı rahatlıq və həyəcanla kəşf edin. Səyahətiniz burada
@@ -348,30 +348,30 @@
           </p>
           <ul class="altbilgi-sosial">
             <li>
-              <a href="#"><i class="ri-facebook-fill"></i></a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
             </li>
             <li>
-              <a href="#"><i class="ri-instagram-line"></i></a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
             </li>
             <li>
-              <a href="#"><i class="ri-youtube-line"></i></a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
             </li>
           </ul>
         </div>
         <div class="altbilgi-sutunu">
           <h4>Sürətli Keçidlər</h4>
           <ul class="altbilgi-keçidleri">
-            <li><a href="#">Ana Səhifə</a></li>
-            <li><a href="#">Uçuşlar</a></li>
-            <li><a href="#">Otellər</a></li>
-            <li><a href="#">Kruizlər</a></li>
+            <li><a href="#ana-sehife">Ana Səhifə</a></li>
+            <li><a href="#rezervasiya" data-open-booking>Uçuşlar</a></li>
+            <li><a href="#rezervasiya" data-open-booking>Otellər</a></li>
+            <li><a href="#tur">Kruizlər</a></li>
           </ul>
         </div>
         <div class="altbilgi-sutunu">
           <h4>Əlaqə</h4>
           <ul class="altbilgi-keçidleri">
             <li>
-              <a href="#"
+              <a href="tel:+994500000000"
                 ><span><i class="ri-phone-fill"></i></span> +994 50 000 00 00</a
               >
             </li>
@@ -382,7 +382,7 @@
               >
             </li>
             <li>
-              <a href="#"
+              <a href="https://maps.google.com/?q=Baku,Azerbaijan" target="_blank" rel="noreferrer"
                 ><span><i class="ri-map-pin-2-fill"></i></span> Bakı,
                 Azərbaycan</a
               >
@@ -392,7 +392,7 @@
         <div class="altbilgi-sutunu">
           <h4>Abunə Ol</h4>
           <form action="#">
-            <input type="email" placeholder="E-poçtunuzu daxil edin" />
+            <input type="email" placeholder="E-poçtunuzu daxil edin" required aria-label="E-poçt ünvanı" />
             <button class="duyme" type="submit">Abunə Ol</button>
           </form>
         </div>
@@ -401,6 +401,24 @@
         Copyright © 2026 Skywings. Bütün hüquqlar qorunur.
       </div>
     </footer>
+    <button id="back-to-top" class="duyme back-to-top">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+    <div class="rezervasiya-modal" id="rezervasiya" aria-hidden="true">
+      <div class="modal-overlay" data-close-booking></div>
+      <div class="modal-mezmunu" role="dialog" aria-modal="true" aria-labelledby="modal-basliq">
+        <button class="modal-bağla" type="button" data-close-booking aria-label="Modalı bağla">&times;</button>
+        <h2 id="modal-basliq">Səyahətinizi planlaşdırın</h2>
+        <p>Marşrut məlumatlarını daxil edin, komandamız sizinlə əlaqə saxlasın.</p>
+        <form id="rezervasiya-formu">
+          <label>Adınız<input name="name" type="text" required minlength="2" autocomplete="name" /></label>
+          <label>E-poçt<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Gedəcəyiniz yer<input name="destination" type="text" required minlength="2" /></label>
+          <button class="duyme" type="submit">Sorğu göndər</button>
+        </form>
+        <p class="modal-status" id="modal-status" role="status"></p>
+      </div>
+    </div>
     <script src="https://unpkg.com/scrollreveal"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="assets/js/script.js"></script>

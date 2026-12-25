@@ -60,15 +60,21 @@ button {
   white-space: nowrap;
   color: var(--white);
   background: var(--primary-color);
-  transition: 0.3s;
+  transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .duyme:hover {
   background: var(--primary-color-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 .logo {
   font-size: 1.75rem;
   font-weight: 800;
   color: var(--text-dark);
+  display: inline-block;
+}
+.logo:hover {
+  transform: scale(1.05);
 }
 nav {
   position: fixed;
@@ -76,6 +82,20 @@ nav {
   top: 0;
   width: 100%;
   z-index: 9;
+  transition: 0.3s;
+}
+.nav-scroll {
+  background: var(--white);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+.nav-scroll .naviqasiya-basliq {
+  background: transparent;
+}
+.nav-scroll .logo {
+  color: var(--text-dark);
+}
+.nav-scroll .menu-duymesi {
+  color: var(--text-dark);
 }
 .naviqasiya-basliq {
   width: 100%;
@@ -117,6 +137,20 @@ nav {
   font-weight: 600;
   color: var(--white);
   white-space: nowrap;
+  position: relative;
+}
+.naviqasiya-keçidleri a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--white);
+  transition: 0.3s;
+}
+.naviqasiya-keçidleri a:hover::after {
+  width: 100%;
 }
 .naviqasiya-keçidleri a:hover {
   color: var(--text-dark);
@@ -186,6 +220,20 @@ header::before {
 }
 .basliq-sekli img {
   object-fit: contain;
+  max-height: 30rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
 }
 .destinasiyalar-konteyneri :is(.bolme-basligi, .bolme-aciqlamasi) {
   text-align: left;
@@ -196,9 +244,18 @@ header::before {
   display: grid;
   gap: 2rem 1rem;
 }
+.destinasiya-karti {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  transition: 0.3s;
+}
 .destinasiya-karti img {
   border-radius: 1.5rem;
   box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.2);
+  transition: 0.5s;
+}
+.destinasiya-karti:hover img {
+  transform: scale(1.1);
 }
 .destinasiya-kart-detallari {
   padding: 1rem;
@@ -343,10 +400,16 @@ header::before {
   padding: 2rem 1rem;
   text-align: center;
   border-radius: 1rem;
-  transition: 0.3s;
+  transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .kesisf-karti:hover {
   box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-10px);
+}
+.kesisf-karti:hover span {
+  background: var(--primary-color);
+  color: var(--white);
+  transform: rotateY(360deg);
 }
 .kesisf-karti span {
   display: inline-block;
@@ -356,6 +419,7 @@ header::before {
   color: var(--primary-color);
   background: rgba(40, 135, 255, 0.1);
   border-radius: 100%;
+  transition: 0.6s;
 }
 .kesisf-karti h4 {
   max-width: 150px;
@@ -498,6 +562,37 @@ footer {
   color: var(--text-light);
   text-align: center;
 }
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  padding: 1rem;
+  font-size: 1.5rem;
+  border-radius: 100%;
+  z-index: 99;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+.rezervasiya-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; opacity: 0; visibility: hidden; transition: .25s; }
+.rezervasiya-modal.open { opacity: 1; visibility: visible; }
+.modal-overlay { position: absolute; inset: 0; background: rgba(4, 18, 38, .72); backdrop-filter: blur(4px); }
+.modal-mezmunu { position: relative; width: min(100%, 30rem); max-height: calc(100vh - 2rem); overflow-y: auto; padding: 2.25rem; color: var(--text-dark); background: var(--white); border: 1px solid rgba(40, 135, 255, .18); border-radius: 1.25rem; box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .3); transform: translateY(1rem) scale(.98); transition: .25s; }
+.rezervasiya-modal.open .modal-mezmunu { transform: translateY(0); }
+.modal-mezmunu h2 { margin-bottom: .5rem; color: var(--text-dark); font-size: 1.6rem; }
+.modal-mezmunu > p { margin-bottom: 1.25rem; color: #4b5563; line-height: 1.5; }
+.modal-bağla { position: absolute; top: .65rem; right: .85rem; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; color: #374151; background: #eef2f7; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.modal-bağla:hover { color: var(--white); background: var(--primary-color); }
+#rezervasiya-formu { display: grid; gap: 1rem; }
+#rezervasiya-formu label { display: grid; gap: .35rem; color: #1f2937; font-size: .95rem; font-weight: 700; }
+#rezervasiya-formu input { width: 100%; padding: .8rem .9rem; color: var(--text-dark); background: #f8fafc; border: 1px solid #cbd5e1; border-radius: .5rem; font: inherit; outline: none; }
+#rezervasiya-formu input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(40, 135, 255, .15); }
+.modal-status { min-height: 1.5rem; margin: 1rem 0 0 !important; color: #126b3f !important; font-weight: 600; }
+@media (max-width: 540px) { .modal-mezmunu { padding: 2rem 1.25rem 1.25rem; } }
 @media (width>540px) {
   .destinasiya-sebekesi,
   .sefer-sebekesi,
@@ -516,14 +611,25 @@ footer {
 }
 @media (width>768px) {
   nav {
-    position: static;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
     max-width: var(--max-width);
     margin-inline: auto;
-    padding: 2rem 1rem;
+    padding: 1.5rem 1rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
+    background: transparent;
+    border-radius: 0 0 1rem 1rem;
+  }
+  nav.nav-scroll {
+    padding: 1rem 1rem;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 0;
   }
   .naviqasiya-basliq {
     flex: 1;
@@ -548,6 +654,9 @@ footer {
   .naviqasiya-keçidleri a {
     color: var(--text-dark);
   }
+  .naviqasiya-keçidleri a::after {
+    background: var(--primary-color);
+  }
   .naviqasiya-keçidleri a:hover {
     color: var(--primary-color);
   }
@@ -564,7 +673,13 @@ footer {
     background: var(--text-dark);
   }
   header {
-    margin-top: 0;
+    margin-top: 6rem;
+  }
+  header::before {
+    left: auto;
+    right: 1rem;
+    width: calc(50% - 1rem);
+    transform: translateY(-50%);
   }
   .basliq-konteyneri {
     grid-template-columns:
@@ -588,9 +703,10 @@ footer {
   }
   .basliq-sekli img {
     position: absolute;
-    top: 2rem;
+    top: auto;
+    bottom: 0;
     left: 0;
-    height: 100%;
+    height: min(100%, 28rem);
     width: unset;
   }
   .destinasiya-sebekesi,
