@@ -36,6 +36,23 @@ document.addEventListener("keydown", (event) => {
 });
 bookingForm?.addEventListener("submit", (event) => {
   event.preventDefault();
+  const formData = new FormData(bookingForm);
+  const name = String(formData.get("name") || "").trim();
+  const email = String(formData.get("email") || "").trim();
+  const destination = String(formData.get("destination") || "").trim();
+  const namePattern = /^[\p{L} .'-]{2,60}$/u;
+  const destinationPattern = /^[\p{L}0-9 .,'-]{2,80}$/u;
+
+  if (!namePattern.test(name)) {
+    bookingForm.elements.name.setCustomValidity("Ad yalnız hərflərdən və boşluqlardan ibarət olmalıdır.");
+  } else {
+    bookingForm.elements.name.setCustomValidity("");
+  }
+  if (!destinationPattern.test(destination)) {
+    bookingForm.elements.destination.setCustomValidity("Gedəcəyiniz yeri düzgün daxil edin.");
+  } else {
+    bookingForm.elements.destination.setCustomValidity("");
+  }
   if (!bookingForm.checkValidity()) {
     bookingForm.reportValidity();
     return;
