@@ -1,4 +1,20 @@
 const menuButton = document.getElementById("menu-duymesi");
+const themeButton = document.getElementById("tema-duymesi");
+const savedTheme = localStorage.getItem("skywings-theme");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+const updateThemeButton = () => {
+  if (!themeButton) return;
+  const dark = document.documentElement.dataset.theme === "dark" ||
+    (!document.documentElement.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  themeButton.innerHTML = `<i class="ri-${dark ? "sun" : "moon"}-line" aria-hidden="true"></i><span>${dark ? "Light mode" : "Dark mode"}</span>`;
+};
+themeButton?.addEventListener("click", () => {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "light" : "dark";
+  localStorage.setItem("skywings-theme", document.documentElement.dataset.theme);
+  updateThemeButton();
+});
+updateThemeButton();
 const navigationLinks = document.getElementById("naviqasiya-keçidleri");
 const menuButtonIcon = menuButton?.querySelector("i");
 if (menuButton && navigationLinks && menuButtonIcon) {
