@@ -14,52 +14,6 @@ if (menuButton && navigationLinks && menuButtonIcon) {
 }
 const nav = document.querySelector("nav");
 const backToTop = document.getElementById("back-to-top");
-const bookingModal = document.getElementById("rezervasiya");
-const bookingForm = document.getElementById("rezervasiya-formu");
-const modalStatus = document.getElementById("modal-status");
-const setModalState = (isOpen) => {
-  bookingModal?.classList.toggle("open", isOpen);
-  bookingModal?.setAttribute("aria-hidden", String(!isOpen));
-  document.body.style.overflow = isOpen ? "hidden" : "";
-};
-document.querySelectorAll("[data-open-booking]").forEach((element) => {
-  element.addEventListener("click", (event) => {
-    event.preventDefault();
-    setModalState(true);
-  });
-});
-document.querySelectorAll("[data-close-booking]").forEach((element) => {
-  element.addEventListener("click", () => setModalState(false));
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setModalState(false);
-});
-bookingForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const formData = new FormData(bookingForm);
-  const name = String(formData.get("name") || "").trim();
-  const email = String(formData.get("email") || "").trim();
-  const destination = String(formData.get("destination") || "").trim();
-  const namePattern = /^[\p{L} .'-]{2,60}$/u;
-  const destinationPattern = /^[\p{L}0-9 .,'-]{2,80}$/u;
-
-  if (!namePattern.test(name)) {
-    bookingForm.elements.name.setCustomValidity("Ad yalnız hərflərdən və boşluqlardan ibarət olmalıdır.");
-  } else {
-    bookingForm.elements.name.setCustomValidity("");
-  }
-  if (!destinationPattern.test(destination)) {
-    bookingForm.elements.destination.setCustomValidity("Gedəcəyiniz yeri düzgün daxil edin.");
-  } else {
-    bookingForm.elements.destination.setCustomValidity("");
-  }
-  if (!bookingForm.checkValidity()) {
-    bookingForm.reportValidity();
-    return;
-  }
-  modalStatus.textContent = "Sorğunuz qəbul edildi. Tezliklə sizinlə əlaqə saxlayacağıq.";
-  bookingForm.reset();
-});
 window.addEventListener("scroll", () => {
   if (nav && window.scrollY > 250) {
     nav.classList.add("nav-scroll");

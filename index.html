@@ -411,9 +411,12 @@
         <h2 id="modal-basliq">Səyahətinizi planlaşdırın</h2>
         <p>Marşrut məlumatlarını daxil edin, komandamız sizinlə əlaqə saxlasın.</p>
         <form id="rezervasiya-formu">
-          <label>Adınız<input name="name" type="text" required minlength="2" autocomplete="name" /></label>
-          <label>E-poçt<input name="email" type="email" required autocomplete="email" /></label>
-          <label>Gedəcəyiniz yer<input name="destination" type="text" required minlength="2" /></label>
+          <label for="rezervasiya-ad">Adınız</label>
+          <input id="rezervasiya-ad" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name" />
+          <label for="rezervasiya-email">E-poçt</label>
+          <input id="rezervasiya-email" name="email" type="email" required autocomplete="email" />
+          <label for="rezervasiya-yeri">Gedəcəyiniz yer</label>
+          <input id="rezervasiya-yeri" name="destination" type="text" required minlength="2" maxlength="80" autocomplete="address-level2" placeholder="Məsələn: Paris, Fransa" />
           <button class="duyme" type="submit">Sorğu göndər</button>
         </form>
         <p class="modal-status" id="modal-status" role="status"></p>
@@ -422,5 +425,6 @@
     <script src="https://unpkg.com/scrollreveal"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/booking-form.js"></script>
   </body>
 </html>
