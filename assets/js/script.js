@@ -1,17 +1,18 @@
 const menuButton = document.getElementById("menu-duymesi");
 const themeButton = document.getElementById("tema-duymesi");
 const savedTheme = localStorage.getItem("skywings-theme");
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+if (savedTheme === "dark") document.body.classList.add("dark");
+if (savedTheme === "light") document.documentElement.classList.add("light");
 const updateThemeButton = () => {
   if (!themeButton) return;
-  const dark = document.documentElement.dataset.theme === "dark" ||
-    (!document.documentElement.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  themeButton.innerHTML = `<i class="ri-${dark ? "sun" : "moon"}-line" aria-hidden="true"></i><span>${dark ? "Light mode" : "Dark mode"}</span>`;
+  const dark = document.body.classList.contains("dark");
+  themeButton.innerHTML = `<i class="ri-${dark ? "sun" : "moon"}-line" aria-hidden="true"></i>`;
+  themeButton.setAttribute("aria-label", dark ? "Açıq temaya keç" : "Tünd temaya keç");
 };
 themeButton?.addEventListener("click", () => {
-  const isDark = document.documentElement.dataset.theme === "dark";
-  document.documentElement.dataset.theme = isDark ? "light" : "dark";
-  localStorage.setItem("skywings-theme", document.documentElement.dataset.theme);
+  const isDark = document.body.classList.toggle("dark");
+  document.documentElement.classList.toggle("light", !isDark);
+  localStorage.setItem("skywings-theme", isDark ? "dark" : "light");
   updateThemeButton();
 });
 updateThemeButton();
